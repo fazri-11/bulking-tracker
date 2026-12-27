@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Bulking & Lifestyle OS (57.0 kg → 65.0 kg)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            surface: {
+              light: '#ffffff',
+              dark: '#111318',
+            },
+            canvas: {
+              light: '#f8fafc',
+              dark: '#090a0f',
+            },
+          },
+          boxShadow: {
+            'subtle': '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.02)',
+            'elevated': '0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04)',
+          }
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+    .panel-fade {
+      animation: panelFade 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-canvas-light dark:bg-canvas-dark text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200 pb-24 lg:pb-10">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 right-5 left-5 sm:left-auto z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-3 flex justify-center sm:justify-end">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-elevated border border-slate-700/80 flex items-center gap-2.5 max-w-sm">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
+      <span id="toastMessage">Perubahan tersimpan</span>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-surface-dark rounded-2xl max-w-sm w-full p-6 shadow-elevated border border-slate-200 dark:border-slate-800">
+      <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center mb-4">
+        <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+      </div>
+      <h3 id="modalTitle" class="text-base font-bold text-slate-900 dark:text-white mb-1">Konfirmasi Reset</h3>
+      <p id="modalDesc" class="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
+        Apakah kamu yakin ingin melanjutkan tindakan ini?
+      </p>
+      <div class="flex gap-2.5">
+        <button id="cancelModalBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition">
+          Batal
+        </button>
+        <button id="confirmModalBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick-Add / Custom Intake Modal -->
+  <div id="quickAddModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white dark:bg-surface-dark rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-elevated border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">
+              NUTRITION LOG
+            </span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mt-1">Tambah Asupan Ekstra</h3>
+        </div>
+        <button id="closeQuickAddBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
+        Catat tambahan lauk masakan ibu atau pesanan minuman saat nongkrong:
+      </p>
+
+      <!-- Preset Items Grid -->
+      <div id="presetFoodsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Custom Manual Input -->
+      <form id="customFoodForm" class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+        <div class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+          <span>Input Manual (Custom)</span>
+          <span class="text-[10px] font-mono text-slate-400">kkal &amp; gram</span>
+        </div>
+        <input
+          type="text"
+          id="customFoodName"
+          placeholder="Nama menu (misal: Ayam opor ibu 1 potong)"
+          required
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 text-xs font-medium text-slate-900 dark:text-white"
+        />
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="relative">
+            <input
+              type="number"
+              id="customFoodCal"
+              min="1"
+              max="2500"
+              placeholder="Kalori"
+              required
+              class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 text-xs font-mono font-semibold text-slate-900 dark:text-white"
+            />
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-slate-400">kkal</span>
+          </div>
+          <div class="relative">
+            <input
+              type="number"
+              id="customFoodProt"
+              min="0"
+              max="200"
+              placeholder="Protein"
+              required
+              class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 text-xs font-mono font-semibold text-slate-900 dark:text-white"
+            />
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-semibold text-slate-400">gram</span>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition shadow-subtle">
+          + Tambahkan ke Log Hari Ini
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APP SHELL: DESKTOP SIDEBAR + MAIN WORKSPACE               -->
+  <!-- ========================================================= -->
+  <div class="max-w-7xl mx-auto flex min-h-screen">
+
+    <!-- DESKTOP LEFT SIDEBAR (Visible on lg+) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-surface-dark px-4 py-6 sticky top-0 h-screen justify-between">
+      <div class="space-y-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-sm shadow-subtle">
+              65
+            </div>
+            <div>
+              <div class="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Bulking OS</div>
+              <div class="text-[11px] font-mono text-slate-400 mt-1">57.0 → 65.0 kg</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav class="space-y-1">
+          <div class="px-2 pb-1.5 text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400">Workspace</div>
+          <button type="button" data-tab="daily" class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
+              <span>Jadwal &amp; Rutinitas</span>
+            </span>
+            <span id="sidebarDailyBadge" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0%</span>
+          </button>
+
+          <button type="button" data-tab="workout" class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="dumbbell" class="w-4 h-4"></i>
+              <span>Program Latihan</span>
+            </span>
+            <span id="sidebarWorkoutTag" class="font-mono text-[10px] text-slate-400">5 kg</span>
+          </button>
+
+          <button type="button" data-tab="guide" class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="utensils" class="w-4 h-4"></i>
+              <span>Panduan Porsi &amp; Kafe</span>
+            </span>
+          </button>
+
+          <button type="button" data-tab="progress" class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+              <span>Analitik &amp; Progres BB</span>
+            </span>
+            <span id="sidebarWeightTag" class="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">57.0</span>
+          </button>
+        </nav>
+
+        <!-- Profile Telemetry Card -->
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400">Biometrik Dasar</span>
+            <span class="text-[10px] font-mono font-semibold text-emerald-600 dark:text-emerald-400">Surplus</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <div class="text-[10px] text-slate-400">Tinggi / Usia</div>
+              <div class="font-mono font-semibold text-slate-800 dark:text-slate-200">173cm / 20th</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400">Target Harian</div>
+              <div class="font-mono font-semibold text-slate-800 dark:text-slate-200">2.5k / 100g</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer Actions -->
+      <div class="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <button id="desktopThemeToggleBtn" type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <span class="flex items-center gap-2">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:inline text-amber-400"></i>
+            <span class="theme-label">Mode Gelap</span>
+          </span>
+          <span class="text-[10px] font-mono text-slate-400">Theme</span>
+        </button>
+
+        <button id="desktopResetDayBtn" type="button" class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:bg-rose-500/5 transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span>Reset Checklist Hari Ini</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP COMMAND BAR (Sticky) -->
+      <header class="sticky top-0 z-30 bg-white/85 dark:bg-surface-dark/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="lg:hidden w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-xs shadow-subtle">
+              65
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  Bulking &amp; Lifestyle OS
+                </h1>
+                <span id="streakBadge" class="inline-flex items-center gap-1 font-mono text-[10px] font-bold bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-md">
+                  🔥 1d streak
+                </span>
+              </div>
+              <p id="todayDateDisplay" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                Memuat tanggal...
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="headerQuickAddBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl shadow-subtle transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+              <span>Tambah Asupan</span>
+            </button>
+
+            <button id="mobileThemeToggleBtn" type="button" title="Ganti Tema Terang/Gelap" class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center transition">
+              <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+              <i data-lucide="sun" class="w-4 h-4 hidden dark:inline text-amber-400"></i>
+            </button>
+
+            <button id="openResetDayBtn" type="button" title="Reset checklist hari ini" class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 hover:text-rose-600 flex items-center justify-center transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT CONTAINER -->
+      <main class="flex-1 px-4 sm:px-6 lg:px-8 py-5">
+        <div class="max-w-5xl mx-auto space-y-5">
+
+          <!-- TOP EXECUTIVE METRICS STRIP (Always Visible) -->
+          <section class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+
+            <!-- Card 1: Kalori & Protein Telemetry (7 cols on md) -->
+            <div class="md:col-span-7 bg-white dark:bg-surface-dark rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400">Nutrisi Masakan Rumah</span>
+                <span class="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400">Target: ~2.500 kkal • ~100g P</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Calories -->
+                <div class="space-y-1.5">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                      Kalori
+                    </span>
+                    <div class="font-mono tabular-nums text-xs">
+                      <span id="caloriesCurrent" class="text-base font-bold text-slate-900 dark:text-white">0</span>
+                      <span id="caloriesTarget" class="text-slate-400">/ 2.500</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="caloriesBar" class="h-full bg-orange-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- Protein -->
+                <div class="space-y-1.5">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                      Protein
+                    </span>
+                    <div class="font-mono tabular-nums text-xs">
+                      <span id="proteinCurrent" class="text-base font-bold text-slate-900 dark:text-white">0g</span>
+                      <span id="proteinTarget" class="text-slate-400">/ 100g</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="proteinBar" class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: SVG Progress Ring & Day Switcher (5 cols on md) -->
+            <div class="md:col-span-5 bg-white dark:bg-surface-dark rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle flex items-center gap-4">
+              <!-- Circular SVG Ring -->
+              <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" stroke-width="6" fill="none" class="stroke-slate-100 dark:stroke-slate-800" />
+                  <circle id="dailyRingCircle" cx="32" cy="32" r="26" stroke-width="6" fill="none" stroke-linecap="round"
+                    stroke-dasharray="163.36" stroke-dashoffset="163.36"
+                    class="stroke-emerald-500 transition-all duration-500" />
+                </svg>
+                <span id="dailyRingPercent" class="absolute font-mono text-xs font-extrabold text-slate-900 dark:text-white tabular-nums">0%</span>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400">Skor Harian</span>
+                  <span id="overallProgressText" class="font-mono text-xs font-bold text-slate-700 dark:text-slate-300 tabular-nums">0/16</span>
+                </div>
+                <div id="todayWorkoutBadge" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate mt-0.5">
+                  Hari A: Tubuh Atas
+                </div>
+                <div class="flex items-center gap-2 mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <span>BB: <strong id="headerWeightMetric" class="font-mono text-emerald-600 dark:text-emerald-400">57.0 kg</strong></span>
+                  <span>•</span>
+                  <span>Target: <strong class="font-mono text-slate-700 dark:text-slate-300">65.0 kg</strong></span>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- DAY SELECTOR BAR (Senin - Minggu) -->
+          <section class="bg-white dark:bg-surface-dark rounded-2xl p-2.5 border border-slate-200/80 dark:border-slate-800 shadow-subtle">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1.5 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Jadwal Hari:</span>
+                <span id="autoTodayTag" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                  Otomatis Hari Ini
+                </span>
+              </div>
+              <button id="jumpToTodayBtn" type="button" class="hidden text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline self-start sm:self-auto">
+                Kembali ke Hari Ini →
+              </button>
+            </div>
+            <div id="daySelectorGrid" class="grid grid-cols-7 gap-1.5">
+              <!-- Rendered by JS -->
+            </div>
+          </section>
+
+          <!-- ======================================================= -->
+          <!-- TAB 1: JADWAL & RUTINITAS HARIAN                        -->
+          <!-- ======================================================= -->
+          <div id="tab-daily" class="tab-panel panel-fade space-y-4">
+
+            <!-- Two-Column Utility Row: Hydration & Quick Extras -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+              <!-- 8-Glass Hydration Tracker (2.0L) -->
+              <section class="bg-white dark:bg-surface-dark rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                      <i data-lucide="droplets" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Hidrasi Harian (2,0 Liter)</h3>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400">Minum di sela makan agar lambung tidak penuh air</p>
+                    </div>
+                  </div>
+                  <span id="waterCountLabel" class="font-mono text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-lg tabular-nums">
+                    0 / 8
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                  <button id="waterMinusBtn" type="button" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0 transition">
+                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <div id="waterGlassesGrid" class="flex-1 grid grid-cols-8 gap-1.5">
+                    <!-- Rendered by JS -->
+                  </div>
+                  <button id="waterPlusBtn" type="button" class="w-9 h-9 rounded-xl bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center shrink-0 transition shadow-subtle">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </section>
+
+              <!-- Quick Extras & Logged Additions -->
+              <section class="bg-white dark:bg-surface-dark rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                    <span>Catat Tambahan Lauk / Kafe</span>
+                  </h3>
+                  <div class="flex items-center gap-2">
+                    <button id="openQuickAddModalBtn" type="button" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                      + Custom
+                    </button>
+                    <button id="resetExtrasBtn" type="button" class="text-[11px] font-medium text-slate-400 hover:text-rose-500 transition">
+                      Reset
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-extra-cal="180" data-extra-prot="4" data-extra-name="Nasi 1 Centong (±150g)" class="quick-extra-btn px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:border-emerald-500/50 text-left transition">
+                    <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">+1 Centong Nasi</div>
+                    <div class="text-[10px] font-mono text-orange-600 dark:text-orange-400">+180 kkal • +4g P</div>
+                  </button>
+                  <button type="button" data-extra-cal="75" data-extra-prot="6" data-extra-name="1 Telur Rebus/Dadar" class="quick-extra-btn px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:border-emerald-500/50 text-left transition">
+                    <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">+1 Telur Rumah</div>
+                    <div class="text-[10px] font-mono text-orange-600 dark:text-orange-400">+75 kkal • +6g P</div>
+                  </button>
+                  <button type="button" data-extra-cal="170" data-extra-prot="16" data-extra-name="2 Tempe/Tahu (±90g)" class="quick-extra-btn px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:border-emerald-500/50 text-left transition">
+                    <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">+2 Tempe/Tahu</div>
+                    <div class="text-[10px] font-mono text-orange-600 dark:text-orange-400">+170 kkal • +16g P</div>
+                  </button>
+                  <button type="button" data-extra-cal="220" data-extra-prot="6" data-extra-name="Es Kopi Susu / Cokelat" class="quick-extra-btn px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:border-emerald-500/50 text-left transition">
+                    <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">+Kopi Susu / Cokelat</div>
+                    <div class="text-[10px] font-mono text-orange-600 dark:text-orange-400">+220 kkal • +6g P</div>
+                  </button>
+                </div>
+
+                <!-- Logged Extras List -->
+                <div id="extraItemsContainer" class="hidden pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400">Tercatat Ekstra Hari Ini</div>
+                  <div id="extraItemsList" class="space-y-1 max-h-28 overflow-y-auto pr-1">
+                    <!-- Rendered by JS -->
+                  </div>
+                </div>
+              </section>
+
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar">
+              <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">
+                Semua
+              </button>
+              <button data-filter="ibadah" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">
+                Ibadah (5)
+              </button>
+              <button data-filter="makan" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">
+                Nutrisi
+              </button>
+              <button data-filter="latihan" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">
+                Latihan
+              </button>
+              <button data-filter="belajar" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">
+                Literasi &amp; Belajar
+              </button>
+              <button data-filter="istirahat" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">
+                Istirahat
+              </button>
+            </div>
+
+            <!-- Chronological Timeline Checklist -->
+            <section id="checklistContainer" class="space-y-2.5">
+              <!-- Rendered by JS -->
+            </section>
+          </div>
+
+          <!-- ======================================================= -->
+          <!-- TAB 2: PROGRAM LATIHAN & PRECISION REST TIMER           -->
+          <!-- ======================================================= -->
+          <div id="tab-workout" class="tab-panel panel-fade hidden space-y-4">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <!-- Left/Top: Precision Circular SVG Rest Timer (5 cols on lg) -->
+              <section class="lg:col-span-5 bg-white dark:bg-surface-dark rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">REST TIMER</span>
+                    <h2 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Jeda Istirahat Antar Set</h2>
+                  </div>
+                  <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
+                    <button type="button" data-timer-sec="60" class="timer-preset-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold transition">60s</button>
+                    <button type="button" data-timer-sec="90" class="timer-preset-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold transition">90s</button>
+                    <button type="button" data-timer-sec="120" class="timer-preset-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold transition">120s</button>
+                  </div>
+                </div>
+
+                <!-- Circular SVG Countdown Ring -->
+                <div class="flex flex-col items-center justify-center py-2">
+                  <div class="relative w-40 h-40 flex items-center justify-center">
+                    <svg class="w-40 h-40 -rotate-90" viewBox="0 0 160 160">
+                      <circle cx="80" cy="80" r="68" stroke-width="8" fill="none" class="stroke-slate-100 dark:stroke-slate-800" />
+                      <circle id="restTimerRing" cx="80" cy="80" r="68" stroke-width="8" fill="none" stroke-linecap="round"
+                        stroke-dasharray="427.26" stroke-dashoffset="0"
+                        class="stroke-emerald-500 transition-all duration-300" />
+                    </svg>
+                    <div class="absolute text-center">
+                      <div id="timerDisplay" class="font-mono text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums">01:30</div>
+                      <div id="timerStatusText" class="text-[11px] text-slate-400 mt-0.5">Siap</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button id="timerToggleBtn" type="button" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition shadow-subtle">
+                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                    <span>Mulai</span>
+                  </button>
+                  <button id="timerResetBtn" type="button" class="py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>Reset</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- Right/Bottom: Split Selector & Exercise List (7 cols on lg) -->
+              <div class="lg:col-span-7 space-y-3.5">
+                <div class="grid grid-cols-3 gap-1.5 bg-white dark:bg-surface-dark p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-subtle">
+                  <button type="button" data-split="A" class="workout-split-btn py-2 px-2 rounded-xl text-xs font-bold transition">
+                    Hari A: Atas
+                  </button>
+                  <button type="button" data-split="B" class="workout-split-btn py-2 px-2 rounded-xl text-xs font-bold transition">
+                    Hari B: Bawah
+                  </button>
+                  <button type="button" data-split="REST" class="workout-split-btn py-2 px-2 rounded-xl text-xs font-bold transition">
+                    Rest Day
+                  </button>
+                </div>
+
+                <section id="workoutPlanContainer" class="space-y-3">
+                  <!-- Rendered by JS -->
+                </section>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ======================================================= -->
+          <!-- TAB 3: PANDUAN PORSI MASAKAN RUMAH & COFFEE SHOP        -->
+          <!-- ======================================================= -->
+          <div id="tab-guide" class="tab-panel panel-fade hidden space-y-4">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+              <!-- Left Column: Household Portion Reference & Mom's Cooking Rules (7 cols) -->
+              <div class="lg:col-span-7 space-y-4">
+                <!-- Aturan Masakan Ibu -->
+                <section class="bg-white dark:bg-surface-dark rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle space-y-3.5">
+                  <div>
+                    <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">HOME NUTRITION STRATEGY</span>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white mt-0.5">Aturan Mengatur Piring Masakan Ibu</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      Tanpa perlu meminta menu khusus atau keluar biaya belanja, cukup sesuaikan komposisi di piringmu:
+                    </p>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5">
+                      <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Lauk Tinggi Protein
+                      </div>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                        Ayam goreng/opor, ikan tongkol/kembung, telur balado, semur daging.
+                      </p>
+                      <ul class="text-[11px] text-slate-700 dark:text-slate-300 list-disc pl-4 space-y-1 pt-1">
+                        <li>Nasi <strong>1,5–2 centong penuh</strong> (±225g).</li>
+                        <li><strong>1 potong lauk utama</strong> + <strong>2 tempe/tahu</strong>.</li>
+                        <li>Ambil kuah/bumbu secukupnya untuk kalori ekstra.</li>
+                      </ul>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/20 space-y-1.5">
+                      <div class="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                        Sayur / Minim Protein
+                      </div>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                        Sayur sop, sayur bening bayam, capcay, tumis kangkung, perkedel.
+                      </p>
+                      <ul class="text-[11px] text-slate-700 dark:text-slate-300 list-disc pl-4 space-y-1 pt-1">
+                        <li>Tetap makan masakan ibu + nasi 1,5–2 centong.</li>
+                        <li><strong>Tambah 2 butir telur</strong> (rebus/dadar) atau <strong>3 potong tempe</strong> agar protein harian tetap tembus 100g.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Takaran Rumah Tangga Tanpa Timbangan -->
+                <section class="bg-white dark:bg-surface-dark rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">Referensi Takaran Rumah (Tanpa Timbangan)</h3>
+                    <span class="text-[10px] font-mono text-slate-400">ESTIMASI GIZI</span>
+                  </div>
+
+                  <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                    <div class="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <div class="font-semibold text-slate-900 dark:text-white">Nasi Putih 1,5–2 Centong Penuh</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Setara ±200–225g matang (dari ±100g beras)</div>
+                      </div>
+                      <div class="text-right font-mono shrink-0">
+                        <div class="font-bold text-slate-800 dark:text-slate-200">~280 kkal</div>
+                        <div class="text-[10px] text-sky-600 dark:text-sky-400">5g protein</div>
+                      </div>
+                    </div>
+
+                    <div class="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <div class="font-semibold text-slate-900 dark:text-white">Tempe (2 Potong Sedang)</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Ukuran ½ telapak tangan per potong (±90g total)</div>
+                      </div>
+                      <div class="text-right font-mono shrink-0">
+                        <div class="font-bold text-slate-800 dark:text-slate-200">~170 kkal</div>
+                        <div class="text-[10px] text-sky-600 dark:text-sky-400">16g protein</div>
+                      </div>
+                    </div>
+
+                    <div class="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <div class="font-semibold text-slate-900 dark:text-white">Tahu Putih / Kuning (2 Potong)</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">2 potong tahu (±110g) setara protein 1 potong tempe</div>
+                      </div>
+                      <div class="text-right font-mono shrink-0">
+                        <div class="font-bold text-slate-800 dark:text-slate-200">~90 kkal</div>
+                        <div class="text-[10px] text-sky-600 dark:text-sky-400">9g protein</div>
+                      </div>
+                    </div>
+
+                    <div class="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <div class="font-semibold text-slate-900 dark:text-white">Telur Ayam (1 Butir Rebus / Dadar)</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Sumber protein wajib di dapur rumah (±55g)</div>
+                      </div>
+                      <div class="text-right font-mono shrink-0">
+                        <div class="font-bold text-slate-800 dark:text-slate-200">~75–90 kkal</div>
+                        <div class="text-[10px] text-sky-600 dark:text-sky-400">6–7g protein</div>
+                      </div>
+                    </div>
+
+                    <div class="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <div class="font-semibold text-slate-900 dark:text-white">Roma Kelapa / Sari Gandum (Per Keping)</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Pagi: 4–5 keping + 2 pisang | Malam: 3 keping</div>
+                      </div>
+                      <div class="text-right font-mono shrink-0">
+                        <div class="font-bold text-slate-800 dark:text-slate-200">~65–70 kkal</div>
+                        <div class="text-[10px] text-sky-600 dark:text-sky-400">1–1,5g protein</div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Right Column: Interactive Coffee Shop Hangout Advisor (5 cols) -->
+              <section class="lg:col-span-5 bg-white dark:bg-surface-dark rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle space-y-3.5">
+                <div>
+                  <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">HANGOUT ADVISOR</span>
+                  <h3 class="text-base font-bold text-slate-900 dark:text-white mt-0.5">Panduan Menu Coffee Shop</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Pilih minuman padat kalori tanpa merusak jadwal tidur 22.30.
+                  </p>
+                </div>
+
+                <!-- Time Filter Toggle -->
+                <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
+                  <button type="button" data-cafe-time="day" class="cafe-filter-btn py-2 px-2.5 rounded-lg text-[11px] font-bold transition">
+                    ☀️ Sebelum Jam 16:00
+                  </button>
+                  <button type="button" data-cafe-time="night" class="cafe-filter-btn py-2 px-2.5 rounded-lg text-[11px] font-bold transition">
+                    🌙 Malam &gt; 18:30
+                  </button>
+                </div>
+
+                <div id="cafeMenuContainer" class="space-y-2.5">
+                  <!-- Rendered by JS -->
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  <strong>Catatan Kafein:</strong> Hindari Americano/Long Black (0 kkal) serta kopi di atas jam 18.30 agar kualitas <em>deep sleep</em> tetap terjaga.
+                </div>
+              </section>
+
+            </div>
+          </div>
+
+          <!-- ======================================================= -->
+          <!-- TAB 4: ANALITIK & PROGRES BERAT BADAN (57.0 -> 65.0 KG) -->
+          <!-- ======================================================= -->
+          <div id="tab-progress" class="tab-panel panel-fade hidden space-y-4">
+
+            <!-- 4 Executive KPI Cards -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-white dark:bg-surface-dark rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-subtle">
+                <div class="text-[11px] font-mono text-slate-400">BERAT TERKINI</div>
+                <div id="kpiCurrentWeight" class="font-mono text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">57.0 kg</div>
+                <div id="weightGainBadge" class="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400 mt-1">+0.0 kg dari start</div>
+              </div>
+
+              <div class="bg-white dark:bg-surface-dark rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-subtle">
+                <div class="text-[11px] font-mono text-slate-400">TARGET BULKING</div>
+                <div class="font-mono text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">65.0 kg</div>
+                <div id="weightRemainingText" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Sisa 8.0 kg lagi</div>
+              </div>
+
+              <div class="bg-white dark:bg-surface-dark rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-subtle">
+                <div class="text-[11px] font-mono text-slate-400">IMT (173 CM)</div>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="bmiValueDisplay" class="font-mono text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">19.0</span>
+                  <span id="bmiCategoryDisplay" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">Normal</span>
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Target 65 kg: <span class="font-mono">21.7</span></div>
+              </div>
+
+              <div class="bg-white dark:bg-surface-dark rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-subtle">
+                <div class="text-[11px] font-mono text-slate-400">ESTIMASI WAKTU</div>
+                <div id="etaWeeksDisplay" class="font-mono text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">20 Mgg</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Laju +0.4 kg / minggu</div>
+              </div>
+            </section>
+
+            <!-- Main Chart & Logger Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+              <!-- SVG Line/Area Progress Chart (7 cols) -->
+              <section class="lg:col-span-7 bg-white dark:bg-surface-dark rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">Kurva Kenaikan Berat Badan</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Progres dari 57.0 kg menuju target 65.0 kg</p>
+                  </div>
+                  <span id="weightPercentText" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                    0% tercapai
+                  </span>
+                </div>
+
+                <!-- Overall Linear Progress Bar -->
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div id="weightProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+
+                <!-- Clean SVG Line & Area Chart -->
+                <div id="weightSvgChartContainer" class="w-full h-52 bg-slate-50/70 dark:bg-slate-900/50 rounded-xl border border-slate-200/70 dark:border-slate-800 p-3">
+                  <!-- SVG Rendered by JS -->
+                </div>
+
+                <!-- Weekly Weigh-in Form -->
+                <form id="weightForm" class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <div class="relative flex-1">
+                    <input
+                      type="number"
+                      id="weightInput"
+                      step="0.1"
+                      min="40"
+                      max="120"
+                      placeholder="Input berat Senin pagi (misal: 57.4)"
+                      required
+                      class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 text-xs font-mono font-semibold text-slate-900 dark:text-white"
+                    />
+                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-xs text-slate-400">kg</span>
+                  </div>
+                  <button type="submit" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shrink-0 transition shadow-subtle">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Catat Timbangan</span>
+                  </button>
+                </form>
+              </section>
+
+              <!-- Weigh-in History Table (5 cols) -->
+              <section class="lg:col-span-5 bg-white dark:bg-surface-dark rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white">Riwayat Pencatatan</h3>
+                  <span class="text-[10px] font-mono text-slate-400">SENIN PAGI</span>
+                </div>
+
+                <div class="overflow-hidden rounded-xl border border-slate-200/70 dark:border-slate-800">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200/70 dark:border-slate-800 text-[10px] font-mono uppercase text-slate-400">
+                        <th class="py-2 px-3">Tanggal</th>
+                        <th class="py-2 px-3">Berat</th>
+                        <th class="py-2 px-3">Delta</th>
+                        <th class="py-2 px-3 text-right">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="weightHistoryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR (Visible < lg)               -->
+  <!-- ========================================================= -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-surface-dark/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80">
+    <div class="grid grid-cols-4 h-16 px-2">
+      <button type="button" data-tab="daily" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 transition">
+        <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
+        <span class="text-[10px] font-semibold">Jadwal</span>
+      </button>
+
+      <button type="button" data-tab="workout" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 transition">
+        <i data-lucide="dumbbell" class="w-4 h-4"></i>
+        <span class="text-[10px] font-semibold">Latihan</span>
+      </button>
+
+      <button type="button" data-tab="guide" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 transition">
+        <i data-lucide="utensils" class="w-4 h-4"></i>
+        <span class="text-[10px] font-semibold">Porsi &amp; Kafe</span>
+      </button>
+
+      <button type="button" data-tab="progress" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 transition">
+        <i data-lucide="trending-up" class="w-4 h-4"></i>
+        <span class="text-[10px] font-semibold">Progres BB</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION & PERSONALIZED ROUTINE DATA
+    // =========================================================================
+    const STORAGE_KEY = 'bulking_executive_os_v1';
+    const START_WEIGHT = 57.0;
+    const TARGET_WEIGHT = 65.0;
+    const HEIGHT_M = 1.73;
+
+    const DAYS_CONFIG = [
+      { key: 'senin', short: 'Sen', full: 'Senin', split: 'A', splitLabel: 'Hari A: Tubuh Atas' },
+      { key: 'selasa', short: 'Sel', full: 'Selasa', split: 'B', splitLabel: 'Hari B: Tubuh Bawah & Core' },
+      { key: 'rabu', short: 'Rab', full: 'Rabu', split: 'REST', splitLabel: 'Rest Day (Pemulihan)' },
+      { key: 'kamis', short: 'Kam', full: 'Kamis', split: 'A', splitLabel: 'Hari A: Tubuh Atas' },
+      { key: 'jumat', short: 'Jum', full: 'Jumat', split: 'B', splitLabel: 'Hari B: Tubuh Bawah & Core' },
+      { key: 'sabtu', short: 'Sab', full: 'Sabtu', split: 'REST', splitLabel: 'Rest Day (Pemulihan)' },
+      { key: 'minggu', short: 'Min', full: 'Minggu', split: 'REST', splitLabel: 'Rest Day (Pemulihan)' }
+    ];
+
+    function getDailyItemsForSplit(split) {
+      const isWorkout = split === 'A' || split === 'B';
+
+      const snackAfternoon = isWorkout
+        ? {
+            id: 'snack_afternoon',
+            time: '15:40',
+            category: 'makan',
+            title: 'Camilan Pra-Latihan',
+            desc: 'Energi ringan sebelum latihan sore tanpa membebani lambung.',
+            portion: '1 buah pisang matang (±110g) + air putih',
+            calories: 100,
+            protein: 1
+          }
+        : {
+            id: 'snack_afternoon',
+            time: '15:40',
+            category: 'makan',
+            title: 'Camilan Sore (Rest Day)',
+            desc: 'Pasokan protein & kalori sore hari untuk pemulihan serat otot.',
+            portion: '2 butir telur rebus/dadar + 1 buah pisang',
+            calories: 280,
+            protein: 14
+          };
+
+      let workoutBlock;
+      if (split === 'A') {
+        workoutBlock = {
+          id: 'workout_session',
+          time: '16:15–17:00',
+          category: 'latihan',
+          title: 'Latihan Rumah: Hari A (Tubuh Atas)',
+          desc: 'Push-up, One-Arm Row (5 kg), Overhead Press (5 kg), Bicep Curl & Tricep Extension.',
+          portion: '4 gerakan utama • 3–4 set (40–45 menit)',
+          calories: 0,
+          protein: 0
+        };
+      } else if (split === 'B') {
+        workoutBlock = {
+          id: 'workout_session',
+          time: '16:15–17:00',
+          category: 'latihan',
+          title: 'Latihan Rumah: Hari B (Tubuh Bawah & Core)',
+          desc: 'Goblet Squat (5 kg), Bulgarian Split Squat (5 kg), Single-Leg Calf Raises, Plank.',
+          portion: '4 gerakan utama • 3–4 set (40–45 menit)',
+          calories: 0,
+          protein: 0
+        };
+      } else {
+        workoutBlock = {
+          id: 'workout_session',
+          time: '16:15–17:00',
+          category: 'latihan',
+          title: 'Pemulihan Aktif / Peregangan (Rest Day)',
+          desc: 'Peregangan seluruh tubuh 10 menit atau jalan santai untuk memperlancar aliran darah.',
+          portion: '10 menit peregangan ringan',
+          calories: 0,
+          protein: 0
+        };
+      }
+
+      const items = [
+        {
+          id: 'sholat_subuh',
+          time: '04:15–04:45',
+          category: 'ibadah',
+          title: 'Sholat Subuh & Minum 1 Gelas Air Putih',
+          desc: 'Awali hari tepat waktu dan rehidrasi tubuh setelah tidur malam.',
+          portion: '1 gelas air putih (±250 ml)',
+          calories: 0,
+          protein: 0
+        },
+        {
+          id: 'morning_sunlight',
+          time: '07:00–07:30',
+          category: 'istirahat',
+          title: 'Bangun Final & Sinar Matahari Pagi',
+          desc: 'Paparan cahaya matahari 10–15 menit mengunci ritme sirkadian agar malam cepat mengantuk.',
+          portion: '10–15 menit di luar kamar',
+          calories: 0,
+          protein: 0
+        },
+        {
+          id: 'meal_breakfast',
+          time: '08:00',
+          category: 'makan',
+          title: 'Sarapan Cepat: Pisang & Biskuit',
+          desc: 'Menu praktis tanpa kompor dan anti-begah untuk mengisi energi pagi.',
+          portion: '2 buah pisang sedang + 4–5 keping Roma Kelapa / biskuit gandum',
+          calories: 490,
+          protein: 9
+        },
+        {
+          id: 'study_morning',
+          time: '09:00–10:30',
+          category: 'belajar',
+          title: 'Sesi Belajar & Produktif Pagi (Pomodoro 25/5)',
+          desc: 'Fokus mengulang materi kuliah atau mempelajari skill baru selama 60–90 menit.',
+          portion: '2–3 sesi Pomodoro (25m fokus / 5m jeda)',
+          calories: 0,
+          protein: 0
+        },
+        {
+          id: 'sholat_dzuhur',
+          time: '11:55–12:15',
+          category: 'ibadah',
+          title: 'Sholat Dzuhur',
+          desc: 'Tunaikan ibadah Dzuhur tepat waktu di sela aktivitas siang.',
+          portion: '',
+          calories: 0,
+          protein: 0
+        },
+        {
+          id: 'meal_lunch',
+          time: '12:30',
+          category: 'makan',
+          title: 'Makan Siang Utama (Masakan Ibu)',
+          desc: 'Prioritaskan lauk protein utama; jika ibu masak sayur bening/sop, tambah 2 telur.',
+          portion: 'Nasi 1,5–2 centong (~225g) + Ayam Sabana / lauk ibu + 2 tempe/tahu (~90g)',
+          calories: 800,
+          protein: 38
+        },
+        {
+          id: 'power_nap',
+          time: '13:30–14:15',
+          category: 'istirahat',
+          title: 'Power Nap / Istirahat Siang',
+          desc: 'Tidur singkat 30–45 menit untuk memulihkan energi setelah bangun Subuh.',
+          portion: '30–45 menit (jangan lebih dari 45 menit)',
+          calories: 0,
+          protein: 0
+        },
+        {
+          id: 'sholat_ashar',
+          time: '15:15–15:35',
+          category: 'ibadah',
+          title: 'Sholat Ashar',
+          desc: 'Tunaikan sholat Ashar sebelum sesi aktivitas sore.',
+          portion: '',
+          calories: 0,
+          protein: 0
+        },
+        snackAfternoon,
+        workoutBlock
+      ];
+
+      if (isWorkout) {
+        items.push({
+          id: 'meal_post_workout',
+          time: '17:15',
+          category: 'makan',
+          title: 'Makan Pasca-Latihan',
+          desc: 'Asupan protein cepat serap setelah latihan beban selesai.',
+          portion: '2 butir telur dadar/rebus + 1 buah pisang',
+          calories: 280,
+          protein: 14
+        });
+      }
+
+      items.push(
+        {
+          id: 'sholat_maghrib',
+          time: '18:00–18:20',
+          category: 'ibadah',
+          title: 'Sholat Maghrib',
+          desc: 'Mandi sore dan tunaikan ibadah Maghrib.',
+          portion: '',
+          calories: 0,
+          protein: 0
+        },
+        {
+          id: 'meal_dinner',
+          time: '18:30',
+          category: 'makan',
+          title: 'Makan Malam (Masakan Ibu)',
+          desc: 'Tutup kebutuhan kalori dan protein utama dari hidangan makan malam rumah.',
+          portion: 'Nasi 1,5–2 centong (~225g) + lauk ibu (ikan/telur/ayam) + 2 tempe/tahu (~90g) + kuah sayur',
+          calories: 710,
+          protein: 27
+        },
+        {
+          id: 'sholat_isya',
+          time: '19:15–19:35',
+          category: 'ibadah',
+          title: 'Sholat Isya',
+          desc: 'Tunaikan sholat Isya sebagai penanda masuknya fase istirahat malam.',
+          portion: '',
+          calories: 0,
+          protein: 0
+        },
+        {
+          id: 'meal_bedtime',
+          time: '21:15',
+          category: 'makan',
+          title: 'Camilan Sebelum Tidur',
+          desc: 'Pilih Opsi A (1 telur rebus + 1 pisang: ~180 kkal, 7g P) atau Opsi B (3 keping Roma Kelapa / biskuit gandum: ~195 kkal, 3g P).',
+          portion: 'Opsi A: 1 telur + 1 pisang | Opsi B: 3 keping biskuit',
+          calories: 185,
+          protein: 5
+        },
+        {
+          id: 'reading_night',
+          time: '21:30–22:15',
+          category: 'belajar',
+          title: 'Baca Buku Nonfiksi / Fiksi (Wind-Down)',
+          desc: 'Jaga konsistensi literasi 10–20 halaman tanpa paparan cahaya biru layar HP.',
+          portion: '10–20 halaman buku fisik / e-reader',
+          calories: 0,
+          protein: 0
+        },
+        {
+          id: 'sleep_night',
+          time: '22:30',
+          category: 'istirahat',
+          title: 'Tidur Malam Tepat Waktu',
+          desc: 'Optimalisasi pelepasan growth hormone untuk perbaikan otot & bangun Subuh segar.',
+          portion: 'Target tidur ≤ 22:30',
+          calories: 0,
+          protein: 0
+        }
+      );
+
+      return items;
+    }
+
+    const WORKOUT_PLANS = {
+      A: {
+        title: 'Hari A: Tubuh Atas (Push & Pull)',
+        subtitle: 'Senin & Kamis • Barbel 5 kg & Bodyweight',
+        tip: 'Gunakan tempo terkontrol (3 detik turun, 1 detik naik) untuk memaksimalkan tekanan mekanis meski hanya memakai satu barbel 5 kg.',
+        exercises: [
+          {
+            id: 'ex_a1',
+            name: '1. Push-Up (Standar / Lutut)',
+            target: 'Dada, Bahu Depan, Tricep',
+            reps: '4 Set × 8–15 Rep',
+            steps: [
+              'Telapak tangan sedikit lebih lebar dari bahu, tubuh membentuk garis lurus dari kepala hingga tumit.',
+              'Turunkan dada perlahan selama 3 detik hingga mendekati lantai, siku membentuk sudut ±45°.',
+              'Dorong kembali ke posisi awal secara eksplosif.'
+            ],
+            progression: 'Tambahkan jeda 2 detik di posisi bawah atau naikkan kaki ke atas kasur/kursi rendah (Decline Push-up).'
+          },
+          {
+            id: 'ex_a2',
+            name: '2. One-Arm Dumbbell Row (5 kg)',
+            target: 'Punggung Tengah & Lats',
+            reps: '4 Set × 12–15 Rep / sisi',
+            steps: [
+              'Tumpukan satu tangan dan lutut di atas kursi/kasur kokoh dengan punggung tetap datar.',
+              'Tarik barbel 5 kg ke arah pinggang belakang sambil mengarahkan siku ke atas.',
+              'Tahan 1 detik di puncak kontraksi lalu turunkan perlahan.'
+            ],
+            progression: 'Tahan 2 detik di puncak tarikan setiap repetisi atau naikkan hingga 18–20 repetisi per tangan.'
+          },
+          {
+            id: 'ex_a3',
+            name: '3. Single-Arm Overhead Press (5 kg)',
+            target: 'Bahu (Deltoid) & Stabilitas Core',
+            reps: '3 Set × 10–15 Rep / sisi',
+            steps: [
+              'Berdiri atau duduk tegak tanpa sandaran, pegang barbel 5 kg sejajar bahu.',
+              'Kencangkan otot perut agar pinggang tidak melengkung, dorong beban lurus ke atas.',
+              'Turunkan kembali ke bahu secara perlahan dalam 3 detik.'
+            ],
+            progression: 'Lakukan dengan posisi berlutut satu kaki (half-kneeling) untuk menantang stabilitas core.'
+          },
+          {
+            id: 'ex_a4',
+            name: '4. Superset: Bicep Curl + Tricep Extension (5 kg)',
+            target: 'Bicep & Tricep',
+            reps: '3 Set × 12–15 Rep',
+            steps: [
+              'Bicep Curl: Tekuk siku mengangkat barbel 5 kg tanpa mengayunkan badan (bergantian kiri-kanan).',
+              'Tricep Extension: Pegang barbel dengan kedua tangan di belakang kepala, luruskan siku ke atas.',
+              'Istirahat 60–90 detik setelah selesai kedua gerakan.'
+            ],
+            progression: 'Pertahankan ketegangan otot dengan tidak meluruskan siku sepenuhnya di titik terbawah.'
+          }
+        ]
+      },
+      B: {
+        title: 'Hari B: Tubuh Bawah & Core',
+        subtitle: 'Selasa & Jumat • Barbel 5 kg & Kursi/Kasur',
+        tip: 'Melatih kelompok otot besar pada tungkai memicu respons anabolik tubuh yang mendukung kenaikan berat badan secara merata.',
+        exercises: [
+          {
+            id: 'ex_b1',
+            name: '1. Goblet Squat (Barbel 5 kg di Dada)',
+            target: 'Paha Depan (Quads) & Glutes',
+            reps: '4 Set × 12–18 Rep',
+            steps: [
+              'Pegang barbel 5 kg vertikal menempel di depan dada, kaki dibuka selebar bahu.',
+              'Dorong pinggul ke belakang lalu tekuk lutut hingga paha minimal sejajar lantai.',
+              'Dorong lantai lewat tumit untuk kembali berdiri tegak.'
+            ],
+            progression: 'Tambahkan jeda diam (pause squat) 2–3 detik di posisi bawah sebelum berdiri.'
+          },
+          {
+            id: 'ex_b2',
+            name: '2. Bulgarian Split Squat (5 kg)',
+            target: 'Paha Depan, Hamstring & Keseimbangan',
+            reps: '3 Set × 10–12 Rep / kaki',
+            steps: [
+              'Letakkan punggung satu kaki di atas kursi/kasur di belakang, langkahkan kaki depan maju.',
+              'Pegang barbel 5 kg di satu tangan (sisi berlawanan dari kaki depan).',
+              'Turunkan lutut belakang mendekati lantai hingga lutut depan membentuk sudut 90°.'
+            ],
+            progression: 'Perlambat fase turun menjadi 3 detik untuk meningkatkan beban pada satu tungkai.'
+          },
+          {
+            id: 'ex_b3',
+            name: '3. Single-Leg Calf Raises (5 kg)',
+            target: 'Otot Betis (Calves)',
+            reps: '3 Set × 15–20 Rep / kaki',
+            steps: [
+              'Berdiri dengan satu kaki tumpuan sambil memegang barbel 5 kg (tangan lain berpegangan ringan).',
+              'Jinjit setinggi mungkin, tahan 1 detik di puncak, lalu turunkan tumit perlahan.'
+            ],
+            progression: 'Lakukan di tepi undakan/tangga agar tumit bisa turun lebih dalam untuk regangan maksimal.'
+          },
+          {
+            id: 'ex_b4',
+            name: '4. Forearm Plank',
+            target: 'Core & Punggung Bawah',
+            reps: '3 Set × 35–60 Detik',
+            steps: [
+              'Tumpu tubuh pada lengan bawah dan ujung kaki, jaga pinggul sejajar bahu.',
+              'Kencangkan perut dan bokong sambil bernapas teratur.'
+            ],
+            progression: 'Tambahkan durasi 5–10 detik setiap minggu.'
+          }
+        ]
+      },
+      REST: {
+        title: 'Rest Day: Pemulihan Aktif & Mobilitas',
+        subtitle: 'Rabu, Sabtu & Minggu • Tanpa Beban',
+        tip: 'Pertumbuhan jaringan otot berlangsung saat istirahat. Pastikan target ~2.500 kkal dan ~100g protein tetap terpenuhi di hari libur latihan.',
+        exercises: [
+          {
+            id: 'ex_r1',
+            name: '1. Jalan Kaki Santai (15–25 Menit)',
+            target: 'Sirkulasi Darah & Pencernaan',
+            reps: '1 Sesi Santai',
+            steps: [
+              'Lakukan jalan kaki santai pagi atau sore di sekitar lingkungan rumah.',
+              'Membantu melancarkan pengosongan lambung agar tidak cepat begah saat makan.'
+            ],
+            progression: 'Jaga tempo santai tanpa membuat napas terengah-engah.'
+          },
+          {
+            id: 'ex_r2',
+            name: '2. Peregangan Seluruh Tubuh (10 Menit)',
+            target: 'Fleksibilitas Bahu, Dada & Pinggul',
+            reps: '2 Putaran × 30 Detik / posisi',
+            steps: [
+              'Child’s Pose (30 detik) untuk melemaskan punggung dan bahu.',
+              'Lunge Hip Flexor Stretch (30 detik per sisi) untuk membuka area pinggul.',
+              'Chest Doorway Stretch (30 detik) untuk meregangkan otot dada.'
+            ],
+            progression: 'Fokus pada pernapasan dalam dan rileks di setiap posisi.'
+          }
+        ]
+      }
+    };
+
+    const QUICK_ADD_PRESETS = [
+      { name: 'Pisang & Biskuit (Sarapan)', cal: 490, prot: 9, tag: 'Sarapan' },
+      { name: '1 Telur Rebus / Dadar', cal: 75, prot: 6, tag: 'Dapur' },
+      { name: '2 Potong Tempe / Tahu (±90g)', cal: 170, prot: 16, tag: 'Masakan Ibu' },
+      { name: 'Nasi 1 Centong (±150g)', cal: 180, prot: 4, tag: 'Masakan Ibu' },
+      { name: 'Ayam Sabana / Lauk Ayam (1 ptg)', cal: 280, prot: 26, tag: 'Protein' },
+      { name: 'Es Kopi Susu (Sebelum 16:00)', cal: 220, prot: 6, tag: 'Coffee Shop' },
+      { name: 'Hot / Iced Chocolate (Malam)', cal: 260, prot: 7, tag: 'Bebas Kafein' },
+      { name: '3 Keping Roma Kelapa / Gandum', cal: 195, prot: 3, tag: 'Camilan' }
+    ];
+
+    const CAFE_MENUS = {
+      day: [
+        {
+          name: 'Es Kopi Susu Gula Aren / Caffè Latte',
+          cal: 220,
+          prot: 6,
+          note: 'Susu full cream memberi kalori & protein jauh lebih baik dibanding Americano (0 kkal). Aman sebelum jam 16:00.'
+        },
+        {
+          name: 'Matcha Latte / Hojicha Latte',
+          cal: 240,
+          prot: 7,
+          note: 'Berbasis susu dengan pelepasan kafein lebih lembut dari espresso.'
+        },
+        {
+          name: 'Chicken Popcorn / Chicken Wings',
+          cal: 380,
+          prot: 22,
+          note: 'Camilan kafe terbaik jika patungan makan karena mengandung protein hewani tinggi.'
+        }
+      ],
+      night: [
+        {
+          name: 'Hot / Iced Chocolate (Dark / Milk)',
+          cal: 260,
+          prot: 7,
+          note: 'Bebas kafein kopi, padat kalori dari susu & cokelat, aman untuk jadwal tidur 22:30.'
+        },
+        {
+          name: 'Taro Latte / Red Velvet / Caramel Milk',
+          cal: 270,
+          prot: 6,
+          note: 'Minuman non-coffee berbasis susu yang ramah untuk jam istirahat malam.'
+        },
+        {
+          name: 'Roti Bakar Cokelat Keju / Pisang Bakar',
+          cal: 320,
+          prot: 7,
+          note: 'Pilihan camilan malam padat energi apabila surplus harian masih kurang.'
+        }
+      ]
+    };
+
+    const CATEGORY_META = {
+      ibadah: { label: 'Ibadah', badge: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20' },
+      makan: { label: 'Nutrisi', badge: 'bg-orange-500/10 text-orange-700 dark:text-orange-300 border-orange-500/20' },
+      latihan: { label: 'Latihan', badge: 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/20' },
+      belajar: { label: 'Literasi & Belajar', badge: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20' },
+      istirahat: { label: 'Istirahat', badge: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20' }
+    };
+
+    // =========================================================================
+    // 2. STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    let state = {
+      theme: 'light',
+      activeTab: 'daily',
+      selectedDayKey: '',
+      workoutSplitTab: 'A',
+      cafeTimeTab: 'day',
+      activeFilter: 'all',
+      checkedIds: [],
+      checkedSetIds: [],
+      waterGlasses: 0,
+      extraItems: [],
+      lastActiveDate: '',
+      streakDays: 1,
+      historyArchive: {},
+      weightLogs: [
+        { date: 'Awal', weight: 57.0 }
+      ]
+    };
+
+    function getTodayString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayDayKey() {
+      const jsDay = new Date().getDay();
+      const map = ['minggu', 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'];
+      return map[jsDay] || 'senin';
+    }
+
+    function formatIndonesianDate(dateObj) {
+      return new Intl.DateTimeFormat('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(dateObj);
+    }
+
+    function getSelectedDayConfig() {
+      return DAYS_CONFIG.find(d => d.key === state.selectedDayKey) || DAYS_CONFIG[0];
+    }
+
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+      } else {
+        htmlEl.classList.add('light');
+        htmlEl.classList.remove('dark');
+      }
+      document.querySelectorAll('.theme-label').forEach(el => {
+        el.textContent = theme === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+      });
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(state.theme);
+      saveState();
+      renderWeightSvgChart();
+      lucide.createIcons();
+    }
+
+    function loadState() {
+      const todayStr = getTodayString();
+      const todayDayKey = getTodayDayKey();
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+
+          // Automatic calendar day rollover
+          if (state.lastActiveDate && state.lastActiveDate !== todayStr) {
+            // Archive previous day's summary
+            if (!state.historyArchive || typeof state.historyArchive !== 'object') {
+              state.historyArchive = {};
+            }
+            state.historyArchive[state.lastActiveDate] = {
+              checkedCount: (state.checkedIds || []).length,
+              waterGlasses: state.waterGlasses || 0,
+              extraCount: (state.extraItems || []).length
+            };
+
+            if ((state.checkedIds || []).length >= 8) {
+              state.streakDays = (state.streakDays || 1) + 1;
+            }
+
+            // Reset daily trackers for the new calendar day
+            state.checkedIds = [];
+            state.checkedSetIds = [];
+            state.waterGlasses = 0;
+            state.extraItems = [];
+            state.selectedDayKey = todayDayKey;
+            const todayCfg = DAYS_CONFIG.find(d => d.key === todayDayKey);
+            if (todayCfg) state.workoutSplitTab = todayCfg.split;
+            state.lastActiveDate = todayStr;
+            saveState();
+          } else if (!state.lastActiveDate) {
+            state.lastActiveDate = todayStr;
+            state.selectedDayKey = todayDayKey;
+            saveState();
+          }
+        } else {
+          state.lastActiveDate = todayStr;
+          state.selectedDayKey = todayDayKey;
+          const todayCfg = DAYS_CONFIG.find(d => d.key === todayDayKey);
+          if (todayCfg) state.workoutSplitTab = todayCfg.split;
+          saveState();
+        }
+      } catch (err) {
+        console.error('Error loading state:', err);
+        state.selectedDayKey = todayDayKey;
+      }
+
+      if (!state.selectedDayKey) state.selectedDayKey = todayDayKey;
+      applyTheme(state.theme || 'light');
+
+      document.getElementById('todayDateDisplay').textContent = formatIndonesianDate(new Date());
+      document.getElementById('streakBadge').textContent = `🔥 ${state.streakDays || 1}d streak`;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Error saving state:', err);
+      }
+    }
+
+    // =========================================================================
+    // 3. UI UTILITIES (TOAST & MODALS)
+    // =========================================================================
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    let pendingModalAction = null;
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      pendingModalAction = onConfirm;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingModalAction = null;
+    }
+
+    function addExtraNutrition(name, cal, prot) {
+      if (!Array.isArray(state.extraItems)) state.extraItems = [];
+      state.extraItems.push({
+        id: Date.now() + Math.random(),
+        name,
+        cal: Number(cal) || 0,
+        prot: Number(prot) || 0
+      });
+      saveState();
+      renderExtraItemsList();
+      updateSummaryMetrics();
+      showToast(`+${cal} kkal, +${prot}g P (${name})`);
+    }
+
+    function removeExtraNutrition(id) {
+      state.extraItems = (state.extraItems || []).filter(item => item.id !== id);
+      saveState();
+      renderExtraItemsList();
+      updateSummaryMetrics();
+      showToast('Item ekstra dihapus');
+    }
+
+    function openQuickAddModal() {
+      const grid = document.getElementById('presetFoodsGrid');
+      grid.innerHTML = '';
+
+      QUICK_ADD_PRESETS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:border-emerald-500/50 text-left transition';
+        btn.innerHTML = `
+          <span class="text-[10px] font-mono font-semibold text-slate-400">${item.tag}</span>
+          <div class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">${item.name}</div>
+          <div class="text-[11px] font-mono text-orange-600 dark:text-orange-400 mt-0.5">+${item.cal} kkal • +${item.prot}g P</div>
+        `;
+        btn.addEventListener('click', () => {
+          addExtraNutrition(item.name, item.cal, item.prot);
+          closeQuickAddModal();
+        });
+        grid.appendChild(btn);
+      });
+
+      const modal = document.getElementById('quickAddModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickAddModal() {
+      const modal = document.getElementById('quickAddModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 4. DAY SELECTOR & RESPONSIVE NAVIGATION
+    // =========================================================================
+    function renderDaySelector() {
+      const grid = document.getElementById('daySelectorGrid');
+      grid.innerHTML = '';
+      const selectedCfg = getSelectedDayConfig();
+      const realTodayKey = getTodayDayKey();
+      const isActualToday = state.selectedDayKey === realTodayKey;
+
+      document.getElementById('todayWorkoutBadge').textContent = selectedCfg.splitLabel;
+      const autoTag = document.getElementById('autoTodayTag');
+      const jumpBtn = document.getElementById('jumpToTodayBtn');
+
+      if (isActualToday) {
+        autoTag.textContent = 'Hari Ini (Aktif)';
+        autoTag.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20';
+        jumpBtn.classList.add('hidden');
+      } else {
+        autoTag.textContent = `Preview: ${selectedCfg.full}`;
+        autoTag.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20';
+        jumpBtn.classList.remove('hidden');
+      }
+
+      DAYS_CONFIG.forEach(day => {
+        const isSelected = day.key === state.selectedDayKey;
+        const isRealToday = day.key === realTodayKey;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        btn.className = isSelected
+          ? 'py-2 px-1 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white font-bold text-xs shadow-subtle transition flex flex-col items-center relative'
+          : 'py-2 px-1 rounded-xl bg-slate-50 dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs transition flex flex-col items-center relative';
+
+        const splitTag = day.split === 'REST' ? 'Rest' : `Split ${day.split}`;
+        const dotHtml = isRealToday && !isSelected
+          ? `<span class="w-1 h-1 rounded-full bg-emerald-500 absolute top-1.5 right-1.5"></span>`
+          : '';
+
+        btn.innerHTML = `
+          ${dotHtml}
+          <span>${day.short}</span>
+          <span class="font-mono text-[9px] mt-0.5 ${isSelected ? 'text-emerald-300 dark:text-emerald-100' : 'text-slate-400'}">${splitTag}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.selectedDayKey = day.key;
+          state.workoutSplitTab = day.split;
+          saveState();
+          renderDaySelector();
+          renderChecklist();
+          renderWorkoutPlan();
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function switchTab(tabName) {
+      const validTabs = ['daily', 'workout', 'guide', 'progress'];
+      const targetTab = validTabs.includes(tabName) ? tabName : 'daily';
+      state.activeTab = targetTab;
+
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      const targetPanel = document.getElementById(`tab-${targetTab}`);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      // Update Desktop Sidebar Buttons
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-tab') === targetTab;
+        btn.className = isTarget
+          ? 'nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 transition'
+          : 'nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition';
+      });
+
+      // Update Mobile Bottom Nav Buttons
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-tab') === targetTab;
+        btn.className = isTarget
+          ? 'mobile-nav-btn flex flex-col items-center justify-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold transition'
+          : 'mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 font-medium transition';
+      });
+
+      if (targetTab === 'progress') {
+        renderWeightTracker();
+      }
+
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. TAB 1: DAILY CHECKLIST, HYDRATION & EXTRAS
+    // =========================================================================
+    function renderWaterTracker() {
+      const count = state.waterGlasses || 0;
+      document.getElementById('waterCountLabel').textContent = `${count} / 8 Gelas`;
+      const grid = document.getElementById('waterGlassesGrid');
+      grid.innerHTML = '';
+
+      for (let i = 1; i <= 8; i++) {
+        const filled = i <= count;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `h-9 rounded-xl border transition flex items-center justify-center ${
+          filled
+            ? 'bg-sky-500/15 border-sky-500/40 text-sky-600 dark:text-sky-300'
+            : 'bg-slate-50 dark:bg-slate-900/50 border-slate-200/80 dark:border-slate-800 text-slate-300 dark:text-slate-700 hover:border-sky-400'
+        }`;
+        btn.title = `Gelas ke-${i} (250 ml)`;
+        btn.innerHTML = `<i data-lucide="droplet" class="w-3.5 h-3.5 ${filled ? 'fill-current' : ''}"></i>`;
+        btn.addEventListener('click', () => {
+          state.waterGlasses = (state.waterGlasses === i) ? i - 1 : i;
+          saveState();
+          renderWaterTracker();
+          lucide.createIcons();
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderExtraItemsList() {
+      const container = document.getElementById('extraItemsContainer');
+      const list = document.getElementById('extraItemsList');
+      const items = state.extraItems || [];
+
+      if (items.length === 0) {
+        container.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      container.classList.remove('hidden');
+      list.innerHTML = '';
+
+      items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 px-3 py-1.5 rounded-lg text-xs';
+        row.innerHTML = `
+          <div class="truncate">
+            <span class="font-semibold text-slate-800 dark:text-slate-200">${item.name}</span>
+            <span class="font-mono text-[10px] text-orange-600 dark:text-orange-400 ml-1.5">+${item.cal} kkal • +${item.prot}g</span>
+          </div>
+          <button type="button" class="text-slate-400 hover:text-rose-500 p-0.5 shrink-0 transition" title="Hapus">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        `;
+        row.querySelector('button').addEventListener('click', () => removeExtraNutrition(item.id));
+        list.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function updateSummaryMetrics() {
+      const dayCfg = getSelectedDayConfig();
+      const dailyItems = getDailyItemsForSplit(dayCfg.split);
+      const totalItems = dailyItems.length;
+      const completedItems = dailyItems.filter(item => state.checkedIds.includes(item.id));
+      const completedCount = completedItems.length;
+
+      const pct = totalItems > 0 ? Math.round((completedCount / totalItems) * 100) : 0;
+      document.getElementById('overallProgressText').textContent = `${completedCount}/${totalItems}`;
+      document.getElementById('dailyRingPercent').textContent = `${pct}%`;
+      document.getElementById('sidebarDailyBadge').textContent = `${pct}%`;
+
+      // Update SVG Ring (circumference = 2 * pi * 26 = 163.36)
+      const circumference = 163.36;
+      const offset = circumference - (pct / 100) * circumference;
+      document.getElementById('dailyRingCircle').style.strokeDashoffset = offset;
+
+      const targetCalories = dailyItems.reduce((sum, item) => sum + item.calories, 0);
+      const targetProtein = dailyItems.reduce((sum, item) => sum + item.protein, 0);
+
+      const extraCal = (state.extraItems || []).reduce((sum, item) => sum + item.cal, 0);
+      const extraProt = (state.extraItems || []).reduce((sum, item) => sum + item.prot, 0);
+
+      const currentCalories = completedItems.reduce((sum, item) => sum + item.calories, 0) + extraCal;
+      const currentProtein = completedItems.reduce((sum, item) => sum + item.protein, 0) + extraProt;
+
+      document.getElementById('caloriesCurrent').textContent = currentCalories.toLocaleString('id-ID');
+      document.getElementById('caloriesTarget').textContent = `/ ${targetCalories.toLocaleString('id-ID')} kkal`;
+      const calPct = targetCalories > 0 ? Math.min(100, Math.round((currentCalories / targetCalories) * 100)) : 0;
+      document.getElementById('caloriesBar').style.width = `${calPct}%`;
+
+      document.getElementById('proteinCurrent').textContent = `${currentProtein}g`;
+      document.getElementById('proteinTarget').textContent = `/ ${targetProtein}g`;
+      const protPct = targetProtein > 0 ? Math.min(100, Math.round((currentProtein / targetProtein) * 100)) : 0;
+      document.getElementById('proteinBar').style.width = `${protPct}%`;
+    }
+
+    function renderFilterPills() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-filter') === state.activeFilter;
+        btn.className = isTarget
+          ? 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 dark:bg-emerald-600 text-white shrink-0 transition shadow-subtle'
+          : 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-surface-dark text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shrink-0 transition';
+      });
+    }
+
+    function renderChecklist() {
+      renderFilterPills();
+      const container = document.getElementById('checklistContainer');
+      const dayCfg = getSelectedDayConfig();
+      const dailyItems = getDailyItemsForSplit(dayCfg.split);
+
+      const filteredItems = state.activeFilter === 'all'
+        ? dailyItems
+        : dailyItems.filter(item => item.category === state.activeFilter);
+
+      container.innerHTML = '';
+
+      filteredItems.forEach(item => {
+        const isChecked = state.checkedIds.includes(item.id);
+        const catMeta = CATEGORY_META[item.category];
+
+        const card = document.createElement('div');
+        card.className = `cursor-pointer select-none rounded-2xl p-4 border transition-all duration-150 ${
+          isChecked
+            ? 'bg-emerald-500/[0.04] dark:bg-emerald-500/[0.05] border-emerald-500/30'
+            : 'bg-white dark:bg-surface-dark border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-subtle'
+        }`;
+
+        let portionHtml = '';
+        if (item.portion) {
+          portionHtml = `
+            <div class="mt-2.5 text-[11px] px-3 py-1.5 rounded-lg border ${
+              isChecked
+                ? 'bg-transparent border-slate-200/50 dark:border-slate-800/60 text-slate-400'
+                : 'bg-slate-50 dark:bg-slate-900/60 border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-300'
+            }">
+              <span class="font-mono font-semibold text-slate-400 mr-1">PORSI:</span> ${item.portion}
+            </div>
+          `;
+        }
+
+        let nutritionHtml = '';
+        if (item.calories > 0 || item.protein > 0) {
+          nutritionHtml = `
+            <div class="flex flex-wrap items-center gap-1.5 mt-2">
+              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md border ${
+                isChecked
+                  ? 'bg-orange-500/10 border-orange-500/20 text-orange-700/70 dark:text-orange-300/70'
+                  : 'bg-orange-500/10 border-orange-500/20 text-orange-700 dark:text-orange-300'
+              }">
+                ${item.calories} kkal
+              </span>
+              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md border ${
+                isChecked
+                  ? 'bg-sky-500/10 border-sky-500/20 text-sky-700/70 dark:text-sky-300/70'
+                  : 'bg-sky-500/10 border-sky-500/20 text-sky-700 dark:text-sky-300'
+              }">
+                ${item.protein}g protein
+              </span>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3.5">
+            <div class="mt-0.5 w-5 h-5 rounded-lg flex items-center justify-center shrink-0 border transition ${
+              isChecked
+                ? 'bg-emerald-600 border-emerald-600 text-white'
+                : 'bg-slate-50 dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-transparent'
+            }">
+              <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 tabular-nums">
+                  ${item.time}
+                </span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md border ${catMeta.badge}">
+                  ${catMeta.label}
+                </span>
+              </div>
+
+              <h3 class="text-sm font-bold leading-snug ${
+                isChecked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-white'
+              }">
+                ${item.title}
+              </h3>
+
+              <p class="text-xs mt-1 leading-relaxed ${
+                isChecked ? 'text-slate-400 dark:text-slate-500' : 'text-slate-500 dark:text-slate-400'
+              }">
+                ${item.desc}
+              </p>
+
+              ${portionHtml}
+              ${nutritionHtml}
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          const idx = state.checkedIds.indexOf(item.id);
+          if (idx > -1) {
+            state.checkedIds.splice(idx, 1);
+          } else {
+            state.checkedIds.push(item.id);
+          }
+          saveState();
+          renderChecklist();
+        });
+
+        container.appendChild(card);
+      });
+
+      updateSummaryMetrics();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 6. TAB 2: WORKOUT PLAN & CIRCULAR SVG REST TIMER
+    // =========================================================================
+    let timerTotalSeconds = 90;
+    let timerSecondsLeft = 90;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function playTimerBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [0, 0.2, 0.4].forEach(delay => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(0.22, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + 0.16);
+        });
+      } catch (e) {
+        console.warn('AudioContext unavailable:', e);
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSecondsLeft / 60);
+      const secs = timerSecondsLeft % 60;
+      document.getElementById('timerDisplay').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      // Circle circumference = 2 * pi * 68 = 427.26
+      const circumference = 427.26;
+      const ratio = timerTotalSeconds > 0 ? (timerSecondsLeft / timerTotalSeconds) : 0;
+      const offset = circumference * (1 - ratio);
+      document.getElementById('restTimerRing').style.strokeDashoffset = offset;
+    }
+
+    function updateTimerPresetsUI() {
+      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+        const sec = parseInt(btn.getAttribute('data-timer-sec'), 10);
+        const isActive = sec === timerTotalSeconds;
+        btn.className = isActive
+          ? 'timer-preset-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold bg-emerald-600 text-white transition'
+          : 'timer-preset-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+      });
+    }
+
+    function stopRestTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      isTimerRunning = false;
+      const btn = document.getElementById('timerToggleBtn');
+      btn.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i><span>Mulai</span>`;
+      lucide.createIcons();
+    }
+
+    function startRestTimer() {
+      if (isTimerRunning) {
+        stopRestTimer();
+        document.getElementById('timerStatusText').textContent = 'Dijeda';
+        return;
+      }
+
+      if (timerSecondsLeft <= 0) {
+        timerSecondsLeft = timerTotalSeconds;
+      }
+      isTimerRunning = true;
+      document.getElementById('timerStatusText').textContent = 'Berjalan...';
+      const btn = document.getElementById('timerToggleBtn');
+      btn.innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Jeda</span>`;
+      lucide.createIcons();
+
+      timerInterval = setInterval(() => {
+        timerSecondsLeft -= 1;
+        updateTimerDisplay();
+        if (timerSecondsLeft <= 0) {
+          stopRestTimer();
+          document.getElementById('timerStatusText').textContent = 'Selesai!';
+          playTimerBeep();
+          showToast('Waktu istirahat selesai — lanjut set berikutnya');
+        }
+      }, 1000);
+    }
+
+    function renderWorkoutPlan() {
+      const splitKey = state.workoutSplitTab || 'A';
+      document.querySelectorAll('.workout-split-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-split') === splitKey;
+        btn.className = isTarget
+          ? 'workout-split-btn py-2 px-2 rounded-xl text-xs font-bold bg-slate-900 dark:bg-emerald-600 text-white transition shadow-subtle'
+          : 'workout-split-btn py-2 px-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+      });
+
+      const plan = WORKOUT_PLANS[splitKey] || WORKOUT_PLANS.A;
+      const container = document.getElementById('workoutPlanContainer');
+      container.innerHTML = '';
+
+      const headerCard = document.createElement('div');
+      headerCard.className = 'bg-white dark:bg-surface-dark rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle space-y-2';
+      headerCard.innerHTML = `
+        <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${plan.title}</h2>
+        <p class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">${plan.subtitle}</p>
+        <div class="p-3 rounded-xl bg-amber-500/5 border border-amber-500/20 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          <strong class="text-amber-700 dark:text-amber-400">Tempo &amp; Eksekusi:</strong> ${plan.tip}
+        </div>
+      `;
+      container.appendChild(headerCard);
+
+      plan.exercises.forEach(ex => {
+        const setCount = splitKey === 'REST' ? 2 : 4;
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-surface-dark rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-subtle space-y-3';
+
+        const stepsHtml = ex.steps.map(s => `<li>${s}</li>`).join('');
+
+        let setButtonsHtml = '';
+        for (let s = 1; s <= setCount; s++) {
+          const setId = `${ex.id}_set_${s}`;
+          const isDone = (state.checkedSetIds || []).includes(setId);
+          setButtonsHtml += `
+            <button type="button" data-set-id="${setId}" class="set-toggle-btn py-2 px-2 rounded-xl font-mono text-xs font-bold border transition flex items-center justify-center gap-1 ${
+              isDone
+                ? 'bg-emerald-600 border-emerald-600 text-white'
+                : 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-emerald-500/50'
+            }">
+              <span>S${s}</span>
+              ${isDone ? '✓' : ''}
+            </button>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">${ex.name}</h3>
+              <span class="text-[11px] text-slate-400">Target: ${ex.target}</span>
+            </div>
+            <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-700 dark:text-purple-300">
+              ${ex.reps}
+            </span>
+          </div>
+
+          <ol class="text-xs text-slate-600 dark:text-slate-300 list-decimal pl-4 space-y-1 leading-relaxed">
+            ${stepsHtml}
+          </ol>
+
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+            <strong class="text-slate-700 dark:text-slate-200">Progresi:</strong> ${ex.progression}
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 pt-0.5">
+            ${setButtonsHtml}
+          </div>
+        `;
+
+        card.querySelectorAll('.set-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const setId = btn.getAttribute('data-set-id');
+            if (!Array.isArray(state.checkedSetIds)) state.checkedSetIds = [];
+            const idx = state.checkedSetIds.indexOf(setId);
+            if (idx > -1) {
+              state.checkedSetIds.splice(idx, 1);
+            } else {
+              state.checkedSetIds.push(setId);
+            }
+            saveState();
+            renderWorkoutPlan();
+          });
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 7. TAB 3: COFFEE SHOP ADVISOR
+    // =========================================================================
+    function renderCafeMenus() {
+      const timeTab = state.cafeTimeTab || 'day';
+      document.querySelectorAll('.cafe-filter-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-cafe-time') === timeTab;
+        btn.className = isTarget
+          ? 'cafe-filter-btn py-2 px-2.5 rounded-lg text-[11px] font-bold bg-slate-900 dark:bg-emerald-600 text-white transition shadow-subtle'
+          : 'cafe-filter-btn py-2 px-2.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+      });
+
+      const items = CAFE_MENUS[timeTab] || [];
+      const container = document.getElementById('cafeMenuContainer');
+      container.innerHTML = '';
+
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800 space-y-2.5';
+        card.innerHTML = `
+          <div>
+            <div class="text-xs font-bold text-slate-900 dark:text-white">${item.name}</div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${item.note}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/50 dark:border-slate-800">
+            <div class="flex items-center gap-1.5 font-mono text-[10px] font-semibold">
+              <span class="px-2 py-0.5 rounded bg-orange-500/10 text-orange-700 dark:text-orange-300">+${item.cal} kkal</span>
+              <span class="px-2 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300">+${item.prot}g P</span>
+            </div>
+            <button type="button" class="cafe-add-btn py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition">
+              + Catat ke Hari Ini
+            </button>
+          </div>
+        `;
+
+        card.querySelector('.cafe-add-btn').addEventListener('click', () => {
+          addExtraNutrition(item.name, item.cal, item.prot);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 8. TAB 4: WEIGHT ANALYTICS & SVG LINE/AREA CHART
+    // =========================================================================
+    function renderWeightSvgChart() {
+      const container = document.getElementById('weightSvgChartContainer');
+      if (!container) return;
+
+      const logs = state.weightLogs && state.weightLogs.length > 0
+        ? state.weightLogs
+        : [{ date: 'Awal', weight: START_WEIGHT }];
+
+      const isDark = state.theme === 'dark';
+      const width = 560;
+      const height = 180;
+      const padLeft = 38;
+      const padRight = 24;
+      const padTop = 20;
+      const padBottom = 26;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+
+      const minVal = 55.0;
+      const maxVal = 66.0;
+      const valRange = maxVal - minVal;
+
+      const getY = (val) => {
+        const clamped = Math.max(minVal, Math.min(maxVal, val));
+        return padTop + plotH - ((clamped - minVal) / valRange) * plotH;
+      };
+
+      const points = logs.map((entry, idx) => {
+        const x = logs.length === 1
+          ? padLeft + plotW * 0.12
+          : padLeft + (idx / (logs.length - 1)) * plotW;
+        const y = getY(entry.weight);
+        return { x, y, weight: entry.weight, date: entry.date };
+      });
+
+      const targetY = getY(TARGET_WEIGHT);
+      const gridColor = isDark ? '#1e293b' : '#e2e8f0';
+      const textColor = isDark ? '#94a3b8' : '#64748b';
+
+      let gridLinesHtml = '';
+      [57, 61, 65].forEach(tick => {
+        const y = getY(tick);
+        const isTarget = tick === 65;
+        gridLinesHtml += `
+          <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}"
+            stroke="${isTarget ? '#10b981' : gridColor}"
+            stroke-width="${isTarget ? '1.5' : '1'}"
+            ${isTarget ? 'stroke-dasharray="4 4"' : ''} />
+          <text x="${padLeft - 8}" y="${y + 3}" text-anchor="end" fill="${isTarget ? '#10b981' : textColor}"
+            font-family="JetBrains Mono, monospace" font-size="10" font-weight="${isTarget ? '700' : '500'}">
+            ${tick}
+          </text>
+        `;
+      });
+
+      let linePath = '';
+      let areaPath = '';
+      if (points.length === 1) {
+        const p = points[0];
+        linePath = `M ${p.x} ${p.y} L ${p.x + 1} ${p.y}`;
+        areaPath = '';
+      } else {
+        linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        const first = points[0];
+        const last = points[points.length - 1];
+        areaPath = `${linePath} L ${last.x.toFixed(1)} ${(padTop + plotH).toFixed(1)} L ${first.x.toFixed(1)} ${(padTop + plotH).toFixed(1)} Z`;
+      }
+
+      const dotsHtml = points.map(p => `
+        <g>
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#10b981" stroke="${isDark ? '#111318' : '#ffffff'}" stroke-width="2" />
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" fill="${isDark ? '#f8fafc' : '#0f172a'}"
+            font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">
+            ${p.weight.toFixed(1)}
+          </text>
+          <text x="${p.x.toFixed(1)}" y="${height - 6}" text-anchor="middle" fill="${textColor}"
+            font-family="JetBrains Mono, monospace" font-size="9">
+            ${p.date.split(' ')[0]}
+          </text>
+        </g>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
+          <defs>
+            <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          ${gridLinesHtml}
+          <text x="${width - padRight}" y="${targetY - 5}" text-anchor="end" fill="#10b981"
+            font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">
+            TARGET 65.0 KG
+          </text>
+          ${areaPath ? `<path d="${areaPath}" fill="url(#weightAreaGrad)" />` : ''}
+          ${points.length > 1 ? `<path d="${linePath}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${dotsHtml}
+        </svg>
+      `;
+    }
+
+    function renderWeightTracker() {
+      const logs = state.weightLogs && state.weightLogs.length > 0
+        ? state.weightLogs
+        : [{ date: 'Awal', weight: START_WEIGHT }];
+
+      const latestWeight = logs[logs.length - 1].weight;
+      const diffFromStart = latestWeight - START_WEIGHT;
+      const remaining = Math.max(0, TARGET_WEIGHT - latestWeight);
+      const totalNeeded = TARGET_WEIGHT - START_WEIGHT;
+      const progressPct = Math.max(0, Math.min(100, Math.round((diffFromStart / totalNeeded) * 100)));
+
+      const formattedWeight = `${latestWeight.toFixed(1)} kg`;
+      document.getElementById('kpiCurrentWeight').textContent = formattedWeight;
+      document.getElementById('headerWeightMetric').textContent = formattedWeight;
+      document.getElementById('sidebarWeightTag').textContent = latestWeight.toFixed(1);
+
+      document.getElementById('weightGainBadge').textContent =
+        `${diffFromStart >= 0 ? '+' : ''}${diffFromStart.toFixed(1)} kg dari start`;
+      document.getElementById('weightProgressBar').style.width = `${progressPct}%`;
+      document.getElementById('weightRemainingText').textContent =
+        remaining > 0 ? `Sisa ${remaining.toFixed(1)} kg menuju 65.0 kg` : 'Target 65.0 kg tercapai!';
+      document.getElementById('weightPercentText').textContent = `${progressPct}% tercapai`;
+
+      // IMT (173 cm)
+      const bmi = latestWeight / (HEIGHT_M * HEIGHT_M);
+      document.getElementById('bmiValueDisplay').textContent = bmi.toFixed(1);
+      let bmiLabel = 'Ideal';
+      if (bmi < 18.5) bmiLabel = 'Underweight';
+      else if (bmi < 20.0) bmiLabel = 'Normal';
+      else if (bmi <= 24.9) bmiLabel = 'Ideal';
+      else bmiLabel = 'Overweight';
+      document.getElementById('bmiCategoryDisplay').textContent = bmiLabel;
+
+      // ETA Weeks (+0.4 kg / week)
+      if (remaining <= 0) {
+        document.getElementById('etaWeeksDisplay').textContent = 'Tercapai';
+      } else {
+        const weeks = Math.ceil(remaining / 0.4);
+        document.getElementById('etaWeeksDisplay').textContent = `${weeks} Mgg`;
+      }
+
+      renderWeightSvgChart();
+
+      // History Table
+      const tbody = document.getElementById('weightHistoryTableBody');
+      tbody.innerHTML = '';
+      [...logs].reverse().forEach((entry, revIdx) => {
+        const origIdx = logs.length - 1 - revIdx;
+        const prevWeight = origIdx > 0 ? logs[origIdx - 1].weight : entry.weight;
+        const delta = entry.weight - prevWeight;
+        const deltaStr = origIdx === 0
+          ? 'Baseline'
+          : `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} kg`;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/70 dark:hover:bg-slate-900/40 transition';
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 text-slate-600 dark:text-slate-300 font-medium">${entry.date}</td>
+          <td class="py-2.5 px-3 font-mono font-bold text-slate-900 dark:text-white">${entry.weight.toFixed(1)} kg</td>
+          <td class="py-2.5 px-3 font-mono text-[11px] ${delta >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${deltaStr}</td>
+          <td class="py-2.5 px-3 text-right">
+            ${origIdx > 0
+              ? `<button type="button" class="text-slate-400 hover:text-rose-500 p-1 transition" title="Hapus"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>`
+              : `<span class="text-[10px] font-mono text-slate-400">Start</span>`}
+          </td>
+        `;
+        const delBtn = tr.querySelector('button');
+        if (delBtn) {
+          delBtn.addEventListener('click', () => {
+            state.weightLogs.splice(origIdx, 1);
+            saveState();
+            renderWeightTracker();
+            showToast('Catatan timbangan dihapus');
+          });
+        }
+        tbody.appendChild(tr);
+      });
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderDaySelector();
+      renderWaterTracker();
+      renderExtraItemsList();
+      renderChecklist();
+      renderWorkoutPlan();
+      renderCafeMenus();
+      renderWeightTracker();
+      updateTimerDisplay();
+      updateTimerPresetsUI();
+      switchTab(state.activeTab || 'daily');
+
+      // Theme Toggle Buttons
+      document.getElementById('desktopThemeToggleBtn').addEventListener('click', toggleTheme);
+      document.getElementById('mobileThemeToggleBtn').addEventListener('click', toggleTheme);
+
+      // Navigation (Desktop Sidebar + Mobile Bottom Bar)
+      document.querySelectorAll('.nav-tab-btn, .mobile-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // Jump back to real today
+      document.getElementById('jumpToTodayBtn').addEventListener('click', () => {
+        const realToday = getTodayDayKey();
+        state.selectedDayKey = realToday;
+        const cfg = DAYS_CONFIG.find(d => d.key === realToday);
+        if (cfg) state.workoutSplitTab = cfg.split;
+        saveState();
+        renderDaySelector();
+        renderChecklist();
+        renderWorkoutPlan();
+      });
+
+      // Water Controls
+      document.getElementById('waterPlusBtn').addEventListener('click', () => {
+        if ((state.waterGlasses || 0) < 8) {
+          state.waterGlasses = (state.waterGlasses || 0) + 1;
+          saveState();
+          renderWaterTracker();
+          lucide.createIcons();
+        }
+      });
+
+      document.getElementById('waterMinusBtn').addEventListener('click', () => {
+        if ((state.waterGlasses || 0) > 0) {
+          state.waterGlasses -= 1;
+          saveState();
+          renderWaterTracker();
+          lucide.createIcons();
+        }
+      });
+
+      // Quick Extras & Modal
+      document.querySelectorAll('.quick-extra-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cal = parseInt(btn.getAttribute('data-extra-cal'), 10);
+          const prot = parseInt(btn.getAttribute('data-extra-prot'), 10);
+          const name = btn.getAttribute('data-extra-name');
+          addExtraNutrition(name, cal, prot);
+        });
+      });
+
+      document.getElementById('headerQuickAddBtn').addEventListener('click', openQuickAddModal);
+      document.getElementById('openQuickAddModalBtn').addEventListener('click', openQuickAddModal);
+      document.getElementById('closeQuickAddBtn').addEventListener('click', closeQuickAddModal);
+
+      document.getElementById('customFoodForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('customFoodName').value.trim();
+        const cal = parseInt(document.getElementById('customFoodCal').value, 10) || 0;
+        const prot = parseInt(document.getElementById('customFoodProt').value, 10) || 0;
+        if (!name || cal <= 0) return;
+
+        addExtraNutrition(name, cal, prot);
+        document.getElementById('customFoodName').value = '';
+        document.getElementById('customFoodCal').value = '';
+        document.getElementById('customFoodProt').value = '';
+        closeQuickAddModal();
+      });
+
+      document.getElementById('resetExtrasBtn').addEventListener('click', () => {
+        state.extraItems = [];
+        saveState();
+        renderExtraItemsList();
+        updateSummaryMetrics();
+        showToast('Tambahan ekstra di-reset');
+      });
+
+      // Filter Pills
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeFilter = btn.getAttribute('data-filter');
+          renderChecklist();
+        });
+      });
+
+      // Workout Split & Rest Timer
+      document.querySelectorAll('.workout-split-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.workoutSplitTab = btn.getAttribute('data-split');
+          saveState();
+          renderWorkoutPlan();
+        });
+      });
+
+      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopRestTimer();
+          timerTotalSeconds = parseInt(btn.getAttribute('data-timer-sec'), 10) || 90;
+          timerSecondsLeft = timerTotalSeconds;
+          updateTimerDisplay();
+          updateTimerPresetsUI();
+          document.getElementById('timerStatusText').textContent = `Preset ${timerTotalSeconds}s`;
+        });
+      });
+
+      document.getElementById('timerToggleBtn').addEventListener('click', startRestTimer);
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        stopRestTimer();
+        timerSecondsLeft = timerTotalSeconds;
+        updateTimerDisplay();
+        document.getElementById('timerStatusText').textContent = 'Siap';
+      });
+
+      // Coffee Shop Advisor Filter
+      document.querySelectorAll('.cafe-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cafeTimeTab = btn.getAttribute('data-cafe-time');
+          saveState();
+          renderCafeMenus();
+        });
+      });
+
+      // Weight Weigh-in Form
+      document.getElementById('weightForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('weightInput');
+        const val = parseFloat(input.value);
+        if (isNaN(val) || val < 40 || val > 120) {
+          showToast('Masukkan berat yang valid (40–120 kg)');
+          return;
+        }
+
+        const shortDate = new Intl.DateTimeFormat('id-ID', {
+          day: 'numeric',
+          month: 'short'
+        }).format(new Date());
+
+        state.weightLogs.push({
+          date: shortDate,
+          weight: Math.round(val * 10) / 10
+        });
+
+        input.value = '';
+        saveState();
+        renderWeightTracker();
+        showToast(`Berat ${val.toFixed(1)} kg tersimpan`);
+      });
+
+      // Reset Day Triggers (Desktop + Mobile)
+      const handleResetTrigger = () => {
+        openConfirmModal(
+          'Reset Checklist Hari Ini?',
+          'Seluruh centang ibadah, nutrisi, latihan, literasi, hidrasi, dan tambahan ekstra hari ini akan dikembalikan ke nol. Riwayat berat badan tetap aman.',
+          () => {
+            state.checkedIds = [];
+            state.checkedSetIds = [];
+            state.waterGlasses = 0;
+            state.extraItems = [];
+            saveState();
+            renderWaterTracker();
+            renderExtraItemsList();
+            renderChecklist();
+            renderWorkoutPlan();
+            showToast('Checklist hari ini berhasil di-reset');
+          }
+        );
+      };
+
+      document.getElementById('openResetDayBtn').addEventListener('click', handleResetTrigger);
+      document.getElementById('desktopResetDayBtn').addEventListener('click', handleResetTrigger);
+
+      document.getElementById('cancelModalBtn').addEventListener('click', closeConfirmModal);
+      document.getElementById('confirmModalBtn').addEventListener('click', () => {
+        if (typeof pendingModalAction === 'function') pendingModalAction();
+        closeConfirmModal();
+      });
+    });
+  </script>
+</body>
+</html>
